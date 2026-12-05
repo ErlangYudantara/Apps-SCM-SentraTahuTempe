@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { Bell, Menu, ChevronRight, Check, User, LogOut, Settings } from 'lucide-react';
 import useApp from '../../context/useApp';
+import { supabase } from '../../lib/supabase';
 
 const ROUTE_META = {
   '/': { group: 'Dashboard', title: 'Dashboard' },
@@ -119,9 +120,8 @@ export default function Header({ onOpenMobileMenu }) {
                   notifications.map((item) => (
                     <div
                       key={item.id}
-                      className={`px-4 py-3 text-xs transition-colors ${
-                        item.read ? 'bg-white' : 'bg-emerald-50/40'
-                      }`}
+                      className={`px-4 py-3 text-xs transition-colors ${item.read ? 'bg-white' : 'bg-emerald-50/40'
+                        }`}
                     >
                       <p className="font-medium text-slate-800">{item.title}</p>
                       <p className="mt-0.5 text-slate-500">{item.message}</p>
@@ -186,7 +186,7 @@ export default function Header({ onOpenMobileMenu }) {
                 type="button"
                 onClick={() => {
                   setProfileOpen(false);
-                  showToast('Sesi aktif', 'Mode demo lokal sedang aktif (belum terhubung ke database).');
+                  supabase.auth.signOut();
                 }}
                 className="flex w-full items-center gap-2.5 px-4 py-2 text-xs text-rose-600 hover:bg-rose-50"
               >
